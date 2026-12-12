@@ -1,8 +1,9 @@
-/* Marketing with Invikto: where the "Buy" buttons on the pricing page send people.
-   WHATSAPP: your number in international format, digits only (no +, spaces or dashes), e.g. '2348012345678'.
-   EMAIL: the address that should receive purchase requests.
-   While both are empty, the buttons fall back to the Get Started form. */
+/* Marketing with Invikto: where the "Buy" and "Chat" buttons send people.
+   WHATSAPP: number in international format, digits only, e.g. '2347071797186'.
+   WHATSAPP_DISPLAY: how the number is shown on the page.
+   EMAIL: address for purchase requests. Leave empty to hide the email buttons. */
 window.INVIKTO_CONTACT = {
-  WHATSAPP: '',
+  WHATSAPP: '2347071797186',
+  WHATSAPP_DISPLAY: '+234 707 179 7186',
   EMAIL: ''
 };

@@ -1,0 +1,31 @@
+/* Animated contact pills (WhatsApp / email) */
+.cpill{--g:#22c35e;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:12px 22px;border-radius:999px;text-decoration:none;font:600 16px Sora,sans-serif;letter-spacing:-.01em;overflow:hidden;transform:translateY(10px) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1) var(--d,0ms),opacity .5s var(--d,0ms),box-shadow .3s}
+.cpill.in{transform:none;opacity:1}
+.cpill b{font-weight:700;white-space:nowrap}
+.buys .cpill{font-size:15px;gap:10px;padding:12px 16px}.buys .cpill .ci{width:28px;height:28px}
+.cpill.wa{background:var(--g);color:#fff;box-shadow:0 10px 26px -10px rgba(34,195,94,.75)}
+.cpill.em{background:#08222d;color:#fff;box-shadow:0 10px 26px -12px rgba(8,34,45,.7)}
+.hot .cpill.em{background:#fff;color:#08222d}
+/* moving shine */
+.cpill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 66%);transform:translateX(-120%);animation:cshine 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0ms) + 1s)}
+@keyframes cshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+/* soft pulse ring */
+.cpill.wa::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--g);opacity:0;animation:cring 2.8s ease-out infinite;pointer-events:none}
+@keyframes cring{0%{transform:scale(.96);opacity:.7}70%,100%{transform:scale(1.12);opacity:0}}
+.cpill .ci{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);flex:none;animation:cwig 4s ease-in-out infinite}
+.hot .cpill.em .ci{background:rgba(8,34,45,.08)}
+@keyframes cwig{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}90%{transform:rotate(12deg)}94%{transform:rotate(-6deg)}}
+.cpill .ca{display:inline-block;transition:transform .25s;font-weight:700}
+.cpill .cn{font:500 16px Inter,sans-serif;opacity:.92;white-space:nowrap}
+.cpill:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(34,195,94,.9)}
+.cpill.em:hover{box-shadow:0 18px 34px -12px rgba(8,34,45,.8)}
+.cpill:hover .ca{transform:translateX(5px)}
+.cpill:hover .ci{animation:none;transform:scale(1.12) rotate(-8deg);transition:transform .25s}
+.cpill:active{transform:translateY(0) scale(.98)}
+.cpill:focus-visible{outline:3px solid #00BBE4;outline-offset:3px}
+.cpill.big{min-height:64px;padding:14px 30px;font-size:18px;width:auto;justify-content:flex-start}
+.cpill.big .ci{width:34px;height:34px}
+.talk{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.talk .cnote{flex-basis:100%;text-align:center;margin:4px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.cpill.big{width:100%;justify-content:center;font-size:16px}.cpill.big .cn{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cpill,.cpill::before,.cpill::after,.cpill .ci{animation:none!important;transition:none!important;opacity:1;transform:none}}
