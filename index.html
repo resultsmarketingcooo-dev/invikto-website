@@ -244,8 +244,9 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
     <div class="vids rv" id="vids"></div>
   </div>
 </section><section id="statement" aria-label="Our approach">
+  <div class="st-in"><span class="st-q" aria-hidden="true">“</span>
   <p id="stmt"></p>
-  <div class="sig"><i></i>How Marketing with Invikto works with every store</div>
+  <div class="sig"><i></i>How Marketing with Invikto works with every store</div></div>
 </section><section class="band" id="system">
   <div class="wrap">
     <div class="rv" style="display:grid;gap:16px;max-width:760px">
@@ -445,12 +446,24 @@ addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true})
 </script>
 
 <style>
-#statement{background:var(--deep);color:#fff;padding:clamp(80px,12vw,170px) max(5vw,16px)}
-#statement p{max-width:1100px;margin:0 auto;font:800 clamp(30px,4.6vw,64px)/1.12 Sora,sans-serif;letter-spacing:-.01em}
-#statement .sw{opacity:.18;transition:opacity .35s}#statement .sw.on{opacity:1}
-#statement .sw.hl.on{color:var(--cyan)}
-#statement .sig{max-width:1100px;margin:36px auto 0;display:flex;gap:10px;align-items:center;color:#9cc9d6;font-size:16px}
-#statement .sig i{width:12px;height:12px;border-radius:50%;background:var(--amber)}
+#statement{position:relative;isolation:isolate;overflow:hidden;background:#041e26;color:#fff;padding:clamp(80px,11vw,150px) max(5vw,16px)}
+#statement::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(0,187,228,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,187,228,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);animation:stGrid 22s linear infinite}
+@keyframes stGrid{to{background-position:56px 56px,56px 56px}}
+#statement::after{content:"";position:absolute;width:620px;height:620px;left:50%;top:50%;translate:-50% -50%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(0,187,228,.18),rgba(251,183,22,.06) 45%,transparent 70%);filter:blur(10px);animation:stGlow 9s ease-in-out infinite alternate}
+@keyframes stGlow{to{translate:-40% -56%;scale:1.15}}
+#statement .st-in{position:relative;max-width:960px;margin:0 auto;padding:clamp(34px,5vw,64px) clamp(24px,5vw,72px);border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+#statement .st-in::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,rgba(0,187,228,.7),transparent 35%,transparent 65%,rgba(251,183,22,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#statement .st-q{position:absolute;top:-34px;left:clamp(20px,5vw,64px);width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#00BBE4,#0a8fb0);color:#041e26;font:800 54px/1 Sora,sans-serif;padding-top:22px;box-shadow:0 18px 36px -14px rgba(0,187,228,.8);rotate:-6deg}
+#statement p{margin:0;font:700 clamp(24px,2.9vw,40px)/1.32 Sora,sans-serif;letter-spacing:-.02em}
+#statement .sw{opacity:.16;transition:opacity .4s,filter .4s;filter:blur(1.5px)}
+#statement .sw.on{opacity:1;filter:none}
+#statement .sw.hl{position:relative;white-space:nowrap}
+#statement .sw.hl.on{background:linear-gradient(90deg,#00BBE4,#7fe3f7 45%,#FBB716);-webkit-background-clip:text;background-clip:text;color:transparent}
+#statement .sw.hl::after{content:"";position:absolute;left:0;right:.25em;bottom:.02em;height:3px;border-radius:3px;background:linear-gradient(90deg,#00BBE4,#FBB716);transform:scaleX(0);transform-origin:left;transition:transform .6s .1s cubic-bezier(.2,.8,.2,1)}
+#statement .sw.hl.on::after{transform:scaleX(1)}
+#statement .sig{margin:34px 0 0;display:flex;gap:12px;align-items:center;color:#9cc9d6;font-size:15px;font-weight:500}
+#statement .sig i{width:34px;height:2px;border-radius:2px;background:var(--amber)}
+@media (prefers-reduced-motion:reduce){#statement::before,#statement::after{animation:none}#statement .sw{filter:none}}
 </style>
 
 
