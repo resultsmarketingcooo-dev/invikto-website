@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /onboarding
+Disallow: /admin
 
 Sitemap: https://marketing-with-invikto.vercel.app/sitemap.xml
