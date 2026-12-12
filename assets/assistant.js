@@ -108,10 +108,21 @@
     if (withTip) { tip.classList.add('on'); setTimeout(function () { tip.classList.remove('on'); }, 8000); }
     chime(); setTimeout(function () { fab.classList.remove('ping'); }, 1200);
   }
-  // reminders on every page: after 8 seconds, then 40 and 90 seconds, until the chat is opened
-  var openedHere = false;
+  // remind after every 5 seconds of scrolling (a short pause between sounds stops it ringing non-stop)
+  var openedHere = false, lastPing = 0, scrollMs = 0, lastScroll = 0;
   fab.addEventListener('click', function () { openedHere = true; });
-  [8000, 40000, 90000].forEach(function (ms, i) { setTimeout(function () { if (!openedHere && !box.classList.contains('on') && !document.hidden) ping(true); }, ms); });
+  function remind() {
+    if (box.classList.contains('on')) return;
+    if (Date.now() - lastPing < 12000) return;
+    lastPing = Date.now(); ping(true);
+  }
+  addEventListener('scroll', function () {
+    var now = Date.now();
+    if (now - lastScroll < 400) scrollMs += now - lastScroll;
+    lastScroll = now;
+    if (scrollMs >= 5000) { scrollMs = 0; remind(); }
+  }, { passive: true });
+  setTimeout(remind, 8000);
   // when they switch to another tab: blink the tab title and chime once
   var title0 = document.title, blink = null, awayT = null, icon = document.querySelector('link[rel~="icon"]'), icon0 = icon && icon.href, iconB = null;
   function badgeIcon() {
@@ -121,14 +132,16 @@
   }
   badgeIcon();
   function stopBlink() { clearInterval(blink); blink = null; clearTimeout(awayT); document.title = title0; if (icon && icon0) icon.href = icon0; }
+  // every time they switch to another tab: after 7 seconds, sound and blink the tab title
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      if (box.classList.contains('on') || openedHere || +(ss('ia-away') || 0) >= 3) return;
+      if (box.classList.contains('on')) return;
+      clearTimeout(awayT);
       awayT = setTimeout(function () {
-        ss('ia-away', String(+(ss('ia-away') || 0) + 1)); var on = false; badge.classList.add('on');
+        var on = false; badge.classList.add('on'); clearInterval(blink);
         blink = setInterval(function () { on = !on; document.title = on ? '💬 (1) New message · Invikto' : title0; if (icon && iconB) icon.href = on ? iconB : icon0; }, 1500);
-        chime();
-      }, 20000);
+        chime(); lastPing = Date.now();
+      }, 7000);
     } else stopBlink();
   });
   // mute switch in the chat header
