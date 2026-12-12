@@ -5,5 +5,5 @@
 window.INVIKTO_CONTACT = {
   WHATSAPP: '2349161439946',
   WHATSAPP_DISPLAY: '+234 916 143 9946',
-  EMAIL: ''
+  EMAIL: 'support@theinvictosmarketing.com'
 };
