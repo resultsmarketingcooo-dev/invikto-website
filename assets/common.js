@@ -73,13 +73,13 @@
 
 /* Loads the contact settings and the Invikto assistant on every page. */
 (function () {
-  var IAV = '7bc8c9fd';
+  var IAV = '3ad4f534';
   if (/^\/admin/.test(location.pathname)) return;
   function css(h) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
   function js(s, cb) { var e = document.createElement('script'); e.src = s; e.defer = true; e.onload = cb || null; document.head.appendChild(e); }
   function go() {
     css('/assets/assistant.css?v=' + IAV);
-    var run = function () { js('/assets/assistant.js?v=' + IAV); };
+    var run = function () { js('/assets/assistant.js?v=' + IAV); js('/assets/fullaudit.js?v=' + IAV); };
     if (window.INVIKTO_CONTACT) run(); else js('/assets/contact.js?v=' + IAV, run);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
