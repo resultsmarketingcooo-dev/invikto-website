@@ -64,3 +64,13 @@
     show(0); raf = requestAnimationFrame(tick);
   });
 })();
+
+/* Proof reel player */
+(function () {
+  document.querySelectorAll('.preel-v').forEach(function (box) {
+    var v = box.querySelector('video'), b = box.querySelector('.preel-play');
+    if (!v || !b) return;
+    b.addEventListener('click', function () { box.classList.add('on'); v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); window.inviktoTrack && window.inviktoTrack('ViewContent', { content_name: 'Proof reel' }); });
+    v.addEventListener('ended', function () { box.classList.remove('on'); v.controls = false; v.currentTime = 0; });
+  });
+})();
