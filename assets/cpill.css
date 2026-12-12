@@ -36,3 +36,9 @@
 .lc b{font:700 17px Sora,sans-serif;color:var(--ink)}
 .lc-dot{width:9px;height:9px;border-radius:50%;background:#22c35e;animation:lcP 2s infinite}
 @keyframes lcP{0%{box-shadow:0 0 0 0 rgba(34,195,94,.55)}70%,100%{box-shadow:0 0 0 9px rgba(34,195,94,0)}}
+
+.buyalt{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.hot .buyalt{color:#9cc9d6}
+.buyalt .ba{display:inline-flex;align-items:center;border-radius:999px;padding:5px 11px;font:600 12.5px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);transition:.2s}
+.hot .buyalt .ba{border-color:rgba(255,255,255,.25);color:#fff}
+.buyalt .ba.wa:hover{background:#22c35e;border-color:#22c35e;color:#fff}.buyalt .ba.em:hover{background:#06303d;border-color:#06303d;color:#fff}
+.pf-pick .buyalt{color:#4a6470}.pf-pick .buyalt .ba{color:#08222d}

@@ -22,13 +22,12 @@
     (root || document).querySelectorAll('.buys[data-plan]').forEach(function (b) {
       if (b.dataset.done) return;
       var plan = b.getAttribute('data-plan');
-      var text = 'Hi Invikto, I would like to buy the ' + plan + '.\nMy store: \nPlease send me the next steps' + (payUrl(plan) ? '.' : ' and payment details.');
-      var h = '', pu = payUrl(plan);
-      if (pu) h += '<a class="cpill pay" target="_blank" rel="noopener" href="' + pu + '">' + pIco + '<b>Pay now</b>' + arrow + '</a>';
-      if (wa) h += '<a class="cpill wa" target="_blank" rel="noopener" href="' + waUrl(text) + '">' + waIco + '<b>Buy on WhatsApp</b>' + arrow + '</a>';
-      if (em) h += '<a class="cpill em" href="' + mailUrl('Purchase: ' + plan, text) + '">' + mIco + '<b>Buy by email</b>' + arrow + '</a>';
-      if (!h) return;
-      if (pu) h += '<small class="paynote">After paying, message us your store link so we can start.</small>';
+      var text = 'Hi Invikto, I have a question about the ' + plan + '.\nMy store: ';
+      var h = '<a class="cpill pay" href="/checkout?plan=' + encodeURIComponent(plan) + '">' + pIco + '<b>Choose this plan</b>' + arrow + '</a>';
+      var alt = '';
+      if (wa) alt += '<a class="ba wa" target="_blank" rel="noopener" href="' + waUrl(text) + '">WhatsApp</a>';
+      if (em) alt += '<a class="ba em" href="' + mailUrl('Question about: ' + plan, text) + '">Email</a>';
+      if (alt) h += '<div class="buyalt"><span>Questions first?</span>' + alt + '</div>';
       b.innerHTML = h; b.dataset.done = '1';
       b.querySelectorAll('a').forEach(function (a) { track(a, plan, a.classList.contains('pay') ? 'InitiateCheckout' : 'Contact'); });
       observe(b);
