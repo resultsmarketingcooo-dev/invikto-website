@@ -212,8 +212,9 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 <p class="full" id="b-msg" role="status" style="font-size:14.5px;font-weight:600;margin:0"></p>
 </form></div></section>
 <section class="band" id="about">
+  <div class="abg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=70&w=1600" srcset="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=70&w=900 900w, https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=70&w=1600 1600w, https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=70&w=2400 2400w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
-    <div class="rv"><h2>We build, fix and grow online stores.</h2></div>
+    <div class="rv"><span class="akick">About Invikto</span><h2>We build, fix and <em>grow</em> online stores.</h2></div>
     <div class="rv">
       <p class="big">Plenty of agencies can get you online. At Invikto, we care about what happens next: a store that loads fast, earns trust, <b>reaches the right audience</b>, and turns that traffic into customers who come back again and again.</p>
       <div class="aud">
@@ -302,7 +303,7 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
   <div class="wrap">
     <div class="rv" style="display:grid;gap:16px;max-width:780px">
       <h2>Ways to work with us</h2>
-      <p class="lead">Full store audits from $150 and fix plans from $690. Ongoing marketing packages are shaped to your store and budget.</p>
+      <p class="lead">Three starting points. Every package is shaped to your store after we review it, so you only pay for what will move your numbers.</p>
     </div>
     <div class="pk rv" id="pkg"></div>
     <div class="cq rv"><span><b>Need just one service?</b><br><span style="color:var(--mute)">Mix and match anything from our 16 services.</span></span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/pricing">See audit and fix plan prices</a><a class="btn b1" href="#contact" data-pk="Custom">Request a custom quote</a></span></div>
@@ -413,6 +414,31 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 @media(max-width:860px){#about .wrap{grid-template-columns:1fr}.aud{grid-template-columns:1fr}}
 </style>
 
+<style>
+#about{position:relative;isolation:isolate;overflow:hidden;color:#f3fbfd;padding-block:clamp(90px,12vw,170px)}
+#about .abg{position:absolute;inset:-12% 0;z-index:-2}
+#about .abg img{width:100%;height:100%;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(1.08);animation:aZoom 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes aZoom{from{scale:1}to{scale:1.07}}
+#about::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,30,38,.86) 0%,rgba(6,48,61,.64) 45%,rgba(4,30,38,.9) 100%),radial-gradient(70% 60% at 15% 30%,rgba(0,187,228,.22),transparent 70%)}
+#about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;background:linear-gradient(transparent,rgba(4,30,38,.6))}
+#about .akick{display:inline-flex;align-items:center;gap:10px;font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+#about .akick::before{content:"";width:34px;height:2px;background:var(--amber)}
+#about h2{color:#fff;font-size:clamp(36px,5vw,68px);line-height:1.05;letter-spacing:-.03em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+#about h2 em{font-style:italic;color:var(--amber);font-weight:700;padding-right:.06em}
+#about .big{color:#f3fbfd;text-shadow:0 4px 24px rgba(0,0,0,.3)}
+#about .big b{color:#fff;background:linear-gradient(transparent 62%,rgba(251,183,22,.55) 0)}
+#about .aud div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .3s,background .3s,border-color .3s}
+#about .aud div:hover{transform:translateY(-6px);background:rgba(255,255,255,.12);border-color:rgba(0,187,228,.6)}
+#about .aud h3{color:#fff;display:flex;align-items:center;gap:10px}
+#about .aud h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(0,187,228,.2)}
+#about .aud div p{color:#c9e4ec}
+@media (prefers-reduced-motion:reduce){#about .abg img{animation:none;transform:scale(1.08)}}
+</style>
+<script>
+(()=>{const s=document.getElementById('about');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const im=s.querySelector('.abg img');let t=0;
+const f=()=>{t=0;const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.setProperty('--py',(p*-60).toFixed(1)+'px')};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
+</script>
 
 <style>
 #statement{background:var(--deep);color:#fff;padding:clamp(80px,12vw,170px) max(5vw,16px)}
