@@ -69,3 +69,7 @@ footer.ft2 .ft-top{width:44px;height:44px;border-radius:14px;display:grid;place-
 @keyframes ftMw{to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){.ft-mw b{animation:none}}
 .ft-wm{padding-top:10px}
+/* thin divider between the CTA card and the footer links */
+.ft-sep{position:relative;max-width:1240px;height:1px;margin:clamp(44px,5vw,60px) auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 20%,rgba(255,255,255,.55) 80%,transparent)}
+.ft-sep i{position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;rotate:45deg;background:#fff;box-shadow:0 0 0 5px #041e27,0 0 14px rgba(255,255,255,.6)}
+footer.ft2 .ft-main{margin-top:clamp(40px,5vw,56px)}
