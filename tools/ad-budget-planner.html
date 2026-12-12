@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ad budget planner for online stores | Marketing with Invikto</title>
+<meta name="description" content="Plan your Meta, Google or TikTok ad budget from your revenue goal, order value, conversion rate and cost per click.">
+<link rel="canonical" href="https://marketing-with-invikto.vercel.app/tools/ad-budget-planner">
+<meta name="theme-color" content="#00BBE4">
+<link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marketing with Invikto"><meta property="og:title" content="Free ad budget planner for online stores | Marketing with Invikto"><meta property="og:description" content="Plan your Meta, Google or TikTok ad budget from your revenue goal, order value, conversion rate and cost per click."><meta property="og:image" content="https://marketing-with-invikto.vercel.app/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav.css">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields label span{font-weight:400;color:var(--mute);font-size:13px}
+.res{position:sticky;top:96px;background:var(--deep);color:#e8f6fa;border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:18px}
+.res .big{font:800 clamp(40px,5vw,60px)/1 Sora,sans-serif;color:var(--amber)}
+.res .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #164452;padding-top:12px}.res .row span{color:#9cc9d6}.res .row b{font:800 19px Sora,sans-serif}
+.verdict{border-radius:16px;padding:14px 16px;font-weight:600}
+.v-good{background:#d6f5e3;color:#11734a}.v-ok{background:#fff1cc;color:#7a5000}.v-bad{background:#ffe0dc;color:#b3261e}
+.gauge{height:14px;border-radius:14px;background:#164452;position:relative;overflow:visible}.gauge i{position:absolute;top:0;bottom:0;left:0;border-radius:14px;background:var(--cyan);transition:width .5s}.gauge em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--amber);border-radius:3px;transition:left .5s}
+.note{font-size:13.5px;color:#9cc9d6}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.res{position:static}}@media(max-width:480px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ann" id="ann"><span>New: score your store free in 60 seconds with our <b>instant store audit</b>.</span><a href="/audit">Run the audit →</a></div>
+<header class="hdr" id="hdr"><div class="nav">
+  <a class="lg" href="/" aria-label="Marketing with Invikto home"><img class="lgc" src="/assets/logo.png" alt="Invikto" width="132" height="25"><img class="lgw" src="/assets/logo-white.png" alt="Invikto" width="132" height="25"></a>
+  <nav class="links" id="nav" aria-label="Main"><div class="dd"><button type="button" aria-expanded="false">Services<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dm"><a href="/services/paid-ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg><span><b>Paid ads</b><small>Meta, Google & TikTok</small></span></a><a href="/services/social-content"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/></svg><span><b>Social & content</b><small>Management & creation</small></span></a><a href="/services/store-build"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/></svg><span><b>Store build & web</b><small>Shopify, redesign, migration</small></span></a><a href="/services/growth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span><b>Growth & optimization</b><small>CRO, SEO & email</small></span></a><a href="/services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>All services</b><small>All 16 services</small></span></a></div></div><div class="dd"><button type="button" aria-expanded="false">Industries<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dm"><a href="/for/fashion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Fashion & apparel</b></span></a><a href="/for/beauty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Beauty & skincare</b></span></a><a href="/for/pets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Pet products</b></span></a><a href="/for/home-living"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Home & living</b></span></a><a href="/for/health-wellness"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Health & wellness</b></span></a><a href="/for/electronics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Gadgets & electronics</b></span></a><a href="/industries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>All industries</b></span></a></div></div><div class="dd"><button type="button" aria-expanded="false">Results<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dm"><a href="/results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16l-5.4 3.2 1.3-6-4.5-4 6-.6z"/></svg><span><b>Client results</b><small>Meta Ads numbers</small></span></a><a href="/results#testimonials"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span><b>Video testimonials</b><small>In their own words</small></span></a></div></div><a href="/pricing">Pricing</a><div class="dd act"><button type="button" aria-expanded="false">Free tools<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dm"><a href="/audit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span><b>Instant store audit</b><small>Score your store in 60s</small></span></a><a href="/tools/roas-calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span><b>ROAS calculator</b><small>Break-even & profit</small></span></a><a href="/tools/ad-budget-planner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span><b>Ad budget planner</b><small>Goal to budget</small></span></a><a href="/free-checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg><span><b>Conversion checklist</b><small>12 checks with fixes</small></span></a><a href="/tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>All free tools</b></span></a></div></div><div class="dd"><button type="button" aria-expanded="false">Company<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dm"><a href="/about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>About Invikto</b></span></a><a href="/#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg><span><b>Our process</b></span></a><a href="/#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span><b>FAQ</b></span></a><a href="/blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span><b>Guides & tips</b></span></a><a href="/contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Contact</b></span></a><a href="/get-started"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>Get started</b><small>Client sign-up</small></span></a></div></div><div class="mcta"><a class="btn b1" href="/get-started">Work with us</a><a class="btn b3" href="/audit">Free store audit</a></div></nav>
+  <div class="hcta"><a class="btn b2" href="/audit">Free store audit</a><a class="btn b1" href="/get-started">Work with us</a></div>
+  <button class="mt" id="mt" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="ph"><div class="wrap rv"><span class="crumb"><a href="/">Home</a> / <a href="/tools">Free tools</a> / Ad budget planner</span><h1>Ad budget planner</h1><p class="lead">Work backwards from your revenue goal to the traffic and ad budget it takes to get there.</p></div></section>
+<section class="band"><div class="wrap calc">
+<div class="card"><h2 style="font-size:26px">Your goal and store</h2><div class="fields">
+<label>Monthly revenue goal from ads ($)<input type="number" id="goal" value="10000" min="0" step="any"></label>
+<label>Average order value ($)<input type="number" id="aov" value="55" min="1" step="any"></label>
+<label>Conversion rate (%) <span>visitors who buy</span><input type="number" id="cr" value="1.5" min="0.05" step="any"></label>
+<label>Cost per click ($) <span>your average or estimate</span><input type="number" id="cpc" value="0.9" min="0.01" step="any"></label>
+<label>Profit margin before ads (%)<input type="number" id="mgn" value="45" min="1" max="100" step="any"></label>
+</div>
+<div style="display:grid;gap:8px;margin-top:8px"><b>What if you improved conversion rate?</b><input type="range" id="lift" min="0" max="100" step="5" value="0" style="padding:0;min-height:0;accent-color:#00BBE4"><span id="lt" style="color:var(--mute);font-size:14.5px"></span></div></div>
+<div class="res" aria-live="polite"><span style="color:#9cc9d6">Suggested monthly ad budget</span><div class="big" id="bd">–</div>
+<div class="row"><span>Orders needed</span><b id="on">–</b></div>
+<div class="row"><span>Visitors needed</span><b id="vn">–</b></div>
+<div class="row"><span>Expected ROAS</span><b id="er">–</b></div>
+<div class="row"><span>Break-even ROAS</span><b id="br">–</b></div>
+<div class="row"><span>Estimated profit after ads</span><b id="pf">–</b></div>
+<div class="verdict" id="vd"></div>
+<a class="btn b3" href="/#contact" style="justify-content:center">Build this plan with us</a>
+<p class="note">A planning estimate. Real costs and conversion rates vary by platform, audience and season.</p></div>
+</div></section>
+<script>
+{
+const $=id=>document.getElementById(id),v=id=>Math.max(0,parseFloat($(id).value)||0),m=n=>(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US'),k=n=>Math.ceil(n).toLocaleString('en-US');
+const run=()=>{const lift=v('lift');$('lt').textContent=lift?`Conversion rate +${lift}%: see how your budget drops.`:'Drag to model a better-converting store.';
+ const cr=v('cr')*(1+lift/100)/100,aov=v('aov')||1,orders=v('goal')/aov,vis=cr?orders/cr:0,bud=vis*v('cpc'),mg=v('mgn')/100,roas=bud?v('goal')/bud:0,be=mg?1/mg:0,pf=v('goal')*mg-bud;
+ $('bd').textContent=m(bud);$('on').textContent=k(orders);$('vn').textContent=k(vis);$('er').textContent=roas.toFixed(2);$('br').textContent=be.toFixed(2);$('pf').textContent=m(pf);$('pf').style.color=pf>=0?'#7ee2a8':'#ff9c90';
+ const vd=$('vd');if(roas>=be*1.2){vd.className='verdict v-good';vd.textContent='This plan looks profitable at these numbers.'}else if(roas>=be){vd.className='verdict v-ok';vd.textContent='Close to break-even. Improving conversion rate or order value would make this plan safer.'}else{vd.className='verdict v-bad';vd.textContent='This plan would lose money on first orders. Improve conversion rate, raise order value or lower cost per click first.'}};
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',run));run();
+}
+</script>
+</main>
+<footer>
+  <div class="g">
+    <div><img src="/assets/logo-white.png" alt="Invikto" width="170" height="32"><p style="margin-top:16px;max-width:34ch;color:#9cc9d6">Building stores that sell. Bringing the right buyers. Turning them into customers who come back.</p><a class="btn b3" href="/get-started" style="margin-top:20px;display:inline-flex;min-height:46px;padding:0 20px">Work with us</a></div>
+    <div><h3>Company</h3><a href="/">Home</a><a href="/about">About</a><a href="/#process">Process</a><a href="/industries">Industries</a><a href="/pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/blog">Guides</a><a href="/contact">Contact</a></div>
+    <div><h3>Services</h3><a href="/services/paid-ads">Paid ads</a><a href="/services/social-content">Social &amp; content</a><a href="/services/store-build">Store build &amp; web</a><a href="/services/growth">Growth &amp; optimization</a><a href="/services">All services</a></div>
+    <div><h3>Results &amp; tools</h3><a href="/results">Client results</a><a href="/results#testimonials">Testimonials</a><a href="/audit">Instant store audit</a><a href="/tools/roas-calculator">ROAS calculator</a><a href="/tools/ad-budget-planner">Ad budget planner</a><a href="/free-checklist">Free checklist</a></div>
+  </div>
+  <div class="wm" aria-hidden="true">INVIKTO</div>
+  <div class="bt"><span>© <span id="yr"></span> Marketing with Invikto. All rights reserved.</span><span class="lgl"><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/onboarding">Client onboarding</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
+</footer>
+
+<script src="/assets/common.js" defer></script>
+</body>
+</html>
