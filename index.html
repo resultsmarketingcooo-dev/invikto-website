@@ -203,7 +203,10 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 <a href="/results"><b>134</b><span>purchases in 30 days at $16.97 each</span></a>
 <a href="/results#testimonials"><b>On camera</b><span>video reviews from real clients</span></a>
 </div></section>
-<div class="strip" aria-label="Platforms we work with"><div class="row" id="mq"></div></div>
+<div class="rib" aria-label="Services we offer and platforms we work with">
+  <div class="rib-a"><div class="rib-row" id="mqa"></div></div>
+  <div class="rib-b"><div class="rib-row" id="mqb"></div></div>
+</div>
 <style>
 #brief .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .bf{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;box-shadow:0 1px 2px rgba(0,40,60,.05),0 24px 50px -24px rgba(0,40,60,.3)}
@@ -414,9 +417,25 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 
 
 <style>
-.strip{background:var(--deep);color:#e8f6fa;padding:22px max(5vw,16px);overflow:hidden}
-.strip .row{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font-family:Sora,sans-serif;font-weight:700;font-size:20px}
-.strip span{display:inline-flex;align-items:center;gap:44px}.strip span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.rib{position:relative;padding:clamp(46px,6vw,70px) 0;overflow:hidden;background:var(--bg);isolation:isolate}
+.rib::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 50%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 70%)}
+.rib-a,.rib-b{position:relative;width:110%;margin-left:-5%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rib-a{z-index:2;background:linear-gradient(90deg,#06303d,#0a4a5c 50%,#06303d);rotate:-2.2deg;padding:20px 0;box-shadow:0 24px 50px -24px rgba(0,40,60,.7)}
+.rib-b{z-index:1;background:linear-gradient(90deg,#00a8cf,#00BBE4 50%,#00a8cf);rotate:1.8deg;padding:14px 0;margin-top:2px}
+.rib-row{display:flex;width:max-content;animation:ribL 60s linear infinite}
+.rib-b .rib-row{animation:ribR 48s linear infinite}
+.rib:hover .rib-row{animation-play-state:paused}
+@keyframes ribL{to{transform:translateX(-50%)}}
+@keyframes ribR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.rib-s{display:inline-flex;align-items:center;gap:14px;padding:0 26px;color:#fff;text-decoration:none;white-space:nowrap;font:600 clamp(17px,1.6vw,21px)/1 Sora,sans-serif;letter-spacing:-.01em;transition:color .2s}
+.rib-s:hover{color:var(--amber)}
+.rib-s .n{font:700 12px/1 Inter,sans-serif;letter-spacing:.06em;color:#06303d;background:var(--amber);border-radius:8px;padding:6px 7px;box-shadow:0 6px 14px -6px rgba(251,183,22,.9)}
+.rib-s svg{width:22px;height:22px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rib-x{display:inline-flex;align-items:center;color:var(--amber);font-size:18px;padding:0 6px;animation:ribSp 4s linear infinite}
+@keyframes ribSp{to{rotate:360deg}}
+.rib-p{display:inline-flex;align-items:center;gap:12px;padding:0 22px;color:#06303d;white-space:nowrap;font:700 15px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.rib-p::after{content:"";width:7px;height:7px;border-radius:2px;background:#06303d;rotate:45deg;margin-left:22px;opacity:.55}
+@media (prefers-reduced-motion:reduce){.rib-row{animation-duration:240s}.rib-x{animation:none}}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 
@@ -850,8 +869,13 @@ const paths={new:['A store built properly from day one: design, setup and tracki
 const setPath=k=>{$('pathlist').innerHTML=paths[k].map(x=>`<li>${x}</li>`).join('');$('p-new').setAttribute('aria-pressed',k==='new');$('p-grow').setAttribute('aria-pressed',k==='grow')};
 $('p-new').onclick=()=>setPath('new');$('p-grow').onclick=()=>setPath('grow');setPath('new');
 // marquee
-const pf=['Shopify','WooCommerce','Meta Ads','TikTok','Google Ads','Klaviyo','Google Analytics','Instagram','Wix','Squarespace'];
-$('mq').innerHTML=[...pf,...pf].map(x=>`<span>${x}</span>`).join('');
+const pf=['Shopify','WooCommerce','Wix','Squarespace','BigCommerce','Meta Ads','Google Ads','TikTok','Instagram','Klaviyo','Google Analytics'];
+const ribI={web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',pin:'<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/><path d="M8 3l1 2M12 2v2"/>',soc:'<circle cx="12" cy="12" r="9"/><path d="M8 13s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H7"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',grow:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ads:'<path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M15 9a4 4 0 0 1 0 6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+const svs=[['Website Development','web','/services/store-build'],['Google Business Profile Optimization','pin','/services/growth'],['AI Video Promotion','vid','/services/social-content'],['Social Media Management','soc','/services/social-content'],['Shopify Store Design & Redesign','cart','/services/store-build'],['Search Engine Optimization (SEO)','srch','/services/growth'],['Conversion Rate Optimization (CRO)','up','/services/growth'],['E-commerce Marketing & Sales Growth','grow','/services/growth'],['Paid Advertising Management','ads','/services/paid-ads'],['Email Marketing & Automation','mail','/services/growth']];
+const svH=svs.map((s,i)=>`<a class="rib-s" href="${s[2]}"><span class="n">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ribI[s[1]]}</svg>${s[0].replace('&','&amp;')}</a><span class="rib-x" aria-hidden="true">✦</span>`).join('');
+$('mqa').innerHTML=svH+svH.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
+const pfH=pf.map(x=>`<span class="rib-p">${x}</span>`).join('');
+$('mqb').innerHTML=pfH+pfH;
 // system
 const st=[['Build','A store that is ready to sell','Store setup, Shopify design, Website development, Migration'],['Attract','The right buyers, not just traffic','Meta Ads, Google Ads, TikTok, Social media, Content, SEO'],['Convert','More visits become orders','CRO, Sales funnels, Redesign, Checkout fixes'],['Retain','Customers who buy again','Email automation, Campaigns, eCommerce strategy']];
 $('funnel').innerHTML=st.map((s,i)=>`<div style="width:${100-i*14}%">${s[0]}</div>`).join('');
