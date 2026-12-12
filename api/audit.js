@@ -146,5 +146,26 @@ module.exports = async (req, res) => {
     }
   } catch {}
 
-  return res.status(200).json({ ok: true, url: page.finalUrl, platform, score, speed, responseMs: page.ms, checks: C.map(({ weight, ...c }) => c) });
+  // Mini audit: scores per area plus a preview of the top 2 issues. Everything else stays for the full audit.
+  const groups = {};
+  C.forEach(c => { const g = groups[c.group] = groups[c.group] || { pass: 0, total: 0, pts: 0, w: 0 }; g.total++; g.w += c.weight; if (c.status === 'pass') g.pass++; g.pts += c.weight * (c.status === 'pass' ? 1 : c.status === 'warn' ? .5 : 0); });
+  Object.values(groups).forEach(g => { g.score = Math.round(g.pts / g.w * 100); delete g.pts; delete g.w; });
+  const issues = C.filter(c => c.status !== 'pass').sort((a, b) => (a.status === 'fail' ? 0 : 1) - (b.status === 'fail' ? 0 : 1) || b.weight - a.weight);
+  const issueTitle = c => {
+    const L = c.label, fixed = {
+      'Main heading (H1) on the homepage': 'No main heading (H1) on the homepage',
+      'Structured data for Google': 'No structured data for Google',
+      'Secure connection (HTTPS)': 'No secure connection (HTTPS)',
+      'Mobile viewport set': 'Mobile viewport missing',
+      'Meta description present': 'Meta description needs work',
+      'Social sharing preview (Open Graph)': 'No social sharing preview',
+      'Email sign-up form on homepage': 'No email sign-up form on homepage',
+    };
+    if (fixed[L]) return fixed[L];
+    if (/ detected$/.test(L)) return L.replace(/ detected$/, ' not detected');
+    return L;
+  };
+  const preview = issues.slice(0, 2).map(c => ({ group: c.group, label: issueTitle(c), fix: c.fix, service: c.service, status: c.status }));
+  const locked = issues.slice(2).map(c => ({ group: c.group, status: c.status }));
+  return res.status(200).json({ ok: true, url: page.finalUrl, platform, score, speed: speed ? { score: speed.score } : null, responseMs: page.ms, groups, issueCount: issues.length, preview, locked });
 };
