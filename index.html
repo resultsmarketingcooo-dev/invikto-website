@@ -76,7 +76,16 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 .art svg{width:100%;max-width:640px;height:auto;overflow:visible}
 .hero h1 .w{display:inline-block;animation:up .8s var(--d) cubic-bezier(.2,.7,.2,1) both}
 .hero .tx>:not(h1){animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero .tx>:nth-child(2){animation-delay:.08s}.hero .tx>:nth-child(3){animation-delay:.16s}.hero .tx>:nth-child(4){animation-delay:.24s}.hero .tx>:nth-child(5){animation-delay:.3s}.hero .tx>:nth-child(6){animation-delay:.36s}
-.art svg{transition:transform .25s ease-out;will-change:transform}.art .scene{animation:up 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.art svg{position:relative;z-index:1;transition:transform .25s ease-out;will-change:transform}
+.pf{position:absolute;z-index:0;border-radius:20px;transition:transform .4s ease-out;animation:pfin 1.2s ease both}
+@keyframes pfin{from{opacity:0}}
+.pf img{width:100%;height:100%;object-fit:cover;border-radius:20px;filter:grayscale(1) contrast(1.08) brightness(1.05);display:block}
+.pf::after{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(140deg,#00BBE4 0%,#0a6f86 55%,#06303d 100%);mix-blend-mode:multiply;opacity:.92}
+.pf::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid rgba(255,255,255,.55);border-radius:24px;pointer-events:none}
+.pa{left:5%;top:9%;width:50%;aspect-ratio:4/3;transform:translate(var(--px,0),var(--py,0));animation-delay:.1s}
+.pb{right:4%;bottom:7%;width:42%;aspect-ratio:4/3;transform:translate(calc(var(--px,0) * -1),calc(var(--py,0) * -1));animation-delay:.25s}
+.pb::before{inset:14px -14px -14px 14px}
+@media(max-width:900px){.pa{width:58%;top:6%}.pb{width:50%}}.art .scene{animation:up 1s .2s cubic-bezier(.2,.7,.2,1) both}
 .draw{stroke-dasharray:320;stroke-dashoffset:320;animation:dr 2.2s .8s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
 .art .area{opacity:0;animation:fadein 1s 2.4s ease forwards}.art .pts,.art .endpt{opacity:0;animation:fadein .4s 2.8s ease forwards}@keyframes fadein{to{opacity:1}}
 .art .pulse{transform-box:fill-box;transform-origin:center;animation:fadein .4s 2.8s forwards,ring2 2s 3.2s ease-out infinite}@keyframes ring2{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
@@ -105,12 +114,14 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
   </div>
   <div class="art" id="art" aria-hidden="true">
     <div class="toasts" id="toasts"></div>
+    <div class="pf pa"><img src="https://images.unsplash.com/photo-1636647677481-f134fda3f408?auto=format&fit=crop&w=900&h=680&q=70" alt="" width="900" height="680" fetchpriority="low"></div>
+    <div class="pf pb"><img src="https://images.unsplash.com/photo-1623857975222-7f25b9575ac8?auto=format&fit=crop&w=800&h=600&q=70" alt="" width="800" height="600" loading="lazy"></div>
     <svg viewBox="0 0 640 560" id="artsvg"><g class="scene">
       <defs>
         <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef9fc"/></linearGradient>
         <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd25e"/><stop offset="1" stop-color="#f5a90a"/></linearGradient>
       </defs>
-      <circle cx="560" cy="70" r="120" fill="#33c9ea"/><circle cx="70" cy="520" r="150" fill="#14b2d8"/>
+      
       <!-- store window -->
       <g>
         <rect x="58" y="80" width="470" height="360" rx="22" fill="#047a96" opacity=".35" transform="translate(14 18)"/>
@@ -928,7 +939,7 @@ if(!rm){setTimeout(toast,1200);setInterval(toast,2600)}else toast();
 {const n=document.getElementById('salesN');if(n&&!rm){const end=4650,t0=performance.now()+800;n.textContent='0';const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/2000)),e=1-Math.pow(1-p,3);n.textContent=Math.round(end*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
 // hero tilt
 const art=$('art'),asv=$('artsvg');
-if(!rm&&matchMedia('(pointer:fine)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;asv.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translate3d(${x*10}px,${y*10}px,0)`});art.addEventListener('pointerleave',()=>asv.style.transform='')}
+if(!rm&&matchMedia('(pointer:fine)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;asv.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translate3d(${x*10}px,${y*10}px,0)`;art.style.setProperty('--px',(-x*22)+'px');art.style.setProperty('--py',(-y*22)+'px')});art.addEventListener('pointerleave',()=>{asv.style.transform='';art.style.setProperty('--px','0px');art.style.setProperty('--py','0px')})}
 // spotlight + magnetic buttons
 const spSel='.ilist button,.pk article,.qcard,.svc article,.res div,.why div,.aud div,.work article,.vr,.stages button,.qa details';
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(spSel);if(!c)return;c.classList.add('sp');const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
