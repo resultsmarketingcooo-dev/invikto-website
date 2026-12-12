@@ -46,6 +46,7 @@
 <div class="card gsec"><h3><b>3</b>Your plan</h3>
 <div class="full" style="display:grid;gap:8px"><span style="font-weight:600;font-size:14.5px">Package</span><div class="pkpick" id="g-pk">
 <label><input type="radio" name="pk" value="Launch">Launch<small>New stores</small></label><label><input type="radio" name="pk" value="Grow" checked>Grow<small>Most popular</small></label><label><input type="radio" name="pk" value="Scale">Scale<small>Ready to push</small></label><label><input type="radio" name="pk" value="Custom">Custom<small>Pick services</small></label></div></div>
+<label class="full">Audit or fix plan (optional)<select id="g-plan"><option>Not sure yet</option><option>Essential Audit ($150)</option><option>Standard Audit ($280)</option><option>Advanced Audit &amp; Analytics ($350)</option><option>Complete Audit &amp; Growth Plan ($560)</option><option>Quick Fix ($690)</option><option>Essential Fix ($980)</option><option>Conversion Fix ($1,860)</option><option>Growth Fix ($2,980)</option><option>Advanced Fix ($3,790)</option><option>Complete Store Overhaul ($4,300)</option></select></label>
 <label>When would you like to start?<select id="g-when"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Just exploring</option></select></label>
 <label>Monthly budget<select id="g-bud"><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>Over $5,000</option><option>Not sure yet</option></select></label>
 <label class="full">Main goal<select id="g-goal"><option>Get more sales</option><option>Launch my store</option><option>Improve or redesign my store</option><option>Run profitable ads</option><option>Grow on social media</option><option>Move my store to Shopify</option></select></label>
@@ -57,11 +58,11 @@
 <script>
 {
 const $=id=>document.getElementById(id);
-const q=new URLSearchParams(location.search).get('package');if(q){const r=document.querySelector(`#g-pk input[value="${CSS.escape(q)}"]`);if(r)r.checked=true}
+const pl=new URLSearchParams(location.search).get('plan');if(pl){const o=[...$('g-plan').options].find(o=>o.value===pl);if(o){o.selected=true;const c=document.querySelector('#g-pk input[value="Custom"]');if(c)c.checked=true}}const q=new URLSearchParams(location.search).get('package');if(q){const r=document.querySelector(`#g-pk input[value="${CSS.escape(q)}"]`);if(r)r.checked=true}
 $('gs').addEventListener('submit',async e=>{e.preventDefault();const m=$('g-m');
  if(!$('g-name').value.trim()||!/\S+@\S+\.\S+/.test($('g-email').value)){m.textContent='Please add your name and a valid email.';return}
  const pk=document.querySelector('[name=pk]:checked').value;
- const msg=`Business: ${$('g-biz').value}\nPhone/WhatsApp: ${$('g-phone').value}\nCountry: ${$('g-country').value}\nSells: ${$('g-type').value}\nSocial: ${$('g-social').value}\nStart: ${$('g-when').value}\nGoal: ${$('g-goal').value}\nNotes: ${$('g-msg').value}`;
+ const msg=`Plan: ${$('g-plan').value}\nBusiness: ${$('g-biz').value}\nPhone/WhatsApp: ${$('g-phone').value}\nCountry: ${$('g-country').value}\nSells: ${$('g-type').value}\nSocial: ${$('g-social').value}\nStart: ${$('g-when').value}\nGoal: ${$('g-goal').value}\nNotes: ${$('g-msg').value}`;
  $('g-send').disabled=true;$('g-send').textContent='Sending…';
  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'enquiry',name:$('g-name').value,email:$('g-email').value,store_url:$('g-url').value,platform:$('g-plat').value,stage:'Get started form',budget:$('g-bud').value,package:pk,message:msg,company_website:$('g-hp').value,source_page:'/get-started'})});const j=await r.json();if(!j.ok)throw new Error(j.error);
   m.textContent='Thank you. We have your details and will reply by email with a plan and quote.';$('g-send').textContent='Sent ✓';window.inviktoTrack&&window.inviktoTrack('Lead')}
