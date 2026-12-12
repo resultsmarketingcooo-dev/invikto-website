@@ -326,10 +326,10 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
   <div class="wrap">
     <div class="rv" style="display:grid;gap:16px;max-width:780px">
       <h2>Ways to work with us</h2>
-      <p class="lead">Three starting points. Every package is shaped to your store after we review it, so you only pay for what will move your numbers.</p>
+      <p class="lead">Full store audits from $150 and fix plans from $690. Ongoing marketing packages are shaped to your store and budget.</p>
     </div>
     <div class="pk rv" id="pkg"></div>
-    <div class="cq rv"><span><b>Need just one service?</b><br><span style="color:var(--mute)">Mix and match anything from our 16 services.</span></span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/pricing">See audit and fix plan prices</a><a class="btn b1" href="#contact" data-pk="Custom">Request a custom quote</a></span></div>
+    <div class="cq rv"><span class="cq-n" aria-hidden="true">16</span><span class="cq-t"><em>À la carte</em><b>Need just one service?</b><span>Mix and match anything from our 16 services.</span></span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/pricing">See audit and fix plan prices</a><a class="btn b1" href="#contact" data-pk="Custom">Request a custom quote</a></span></div>
   </div>
 </section><section class="band" id="calc">
   <div class="wrap">
@@ -757,8 +757,22 @@ article:hover .shot.sp>img{transform:scale(1.06)}
 .pk li{display:flex;gap:12px;font-size:15.5px}.pk li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--link);display:grid;place-items:center;font-size:12px;font-weight:700}
 .pk .hot li::before{background:#0e4252;color:var(--cyan)}
 .pk .btn{margin-top:auto;justify-content:center}.pk .hot .btn{background:var(--cyan);color:#08222d}
-.cq{margin-top:18px;border:2px dashed var(--line);border-radius:24px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.cq b{font:700 20px Sora,sans-serif}
+.cq{position:relative;isolation:isolate;overflow:hidden;margin-top:22px;border-radius:26px;padding:clamp(26px,3.4vw,40px) clamp(24px,3.6vw,44px);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;background:#070707;color:#fff;border:1px solid rgba(251,183,22,.28);box-shadow:0 30px 70px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
+.cq::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 120% at 0% 0%,rgba(251,183,22,.22),transparent 55%),radial-gradient(50% 120% at 100% 100%,rgba(0,187,228,.2),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
+.cq::after{content:"";position:absolute;top:-50%;bottom:-50%;width:38%;left:-45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09) 45%,rgba(251,183,22,.12) 55%,transparent);rotate:18deg;animation:cqSheen 6.5s ease-in-out infinite}
+@keyframes cqSheen{0%,40%{left:-45%}100%{left:120%}}
+.cq-n{position:absolute;right:clamp(16px,30%,380px);top:50%;translate:0 -50%;z-index:-1;font:800 clamp(110px,14vw,190px)/1 Sora,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(251,183,22,.22);pointer-events:none}
+.cq-t{display:grid;gap:6px}
+.cq-t em{font-style:normal;justify-self:start;font:700 11.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FBB716;border:1px solid rgba(251,183,22,.45);border-radius:999px;padding:5px 11px;margin-bottom:6px}
+.cq b{font:700 clamp(20px,2vw,26px)/1.2 Sora,sans-serif;color:#fff;letter-spacing:-.02em}
+.cq-t>span{color:#b9c4c7}
+.cq .btn{position:relative}
+.cq .btn.b2{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.cq .btn.b2:hover{border-color:#FBB716;color:#FBB716;background:rgba(251,183,22,.06)}
+.cq .btn.b1{background:linear-gradient(110deg,#FBB716,#ffd25e);color:#0b0b0b;border-color:transparent;box-shadow:0 14px 30px -12px rgba(251,183,22,.7)}
+.cq .btn.b1:hover{box-shadow:0 20px 40px -14px rgba(251,183,22,.95)}
+@media(max-width:640px){.cq-n{right:12px;top:22px;translate:none;font-size:96px}.cq>span:last-child{width:100%}.cq .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.cq::after{animation:none;display:none}}
 @media(max-width:960px){.pk{grid-template-columns:1fr}}
 </style>
 
