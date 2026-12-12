@@ -85,19 +85,21 @@
   /* ---------- attention: chime, badge, blinking tab title ---------- */
   var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} };
   var muted = function () { try { return localStorage.getItem('ia-mute') === '1'; } catch (e) { return false; } };
-  var touched = false, actx = null;
-  ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, function () { touched = true; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }, { passive: true }); });
+  var touched = false, actx = null, buf = null, pending = false;
+  function loadSound() {
+    if (buf || !actx) return;
+    fetch('/assets/sounds/message.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { actx.decodeAudioData(a, ok, no); }); }).then(function (b) { buf = b; if (pending) { pending = false; chime(); } }).catch(function () {});
+  }
+  ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (ev) { addEventListener(ev, function () {
+    var first = !touched; touched = true;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {}
+    loadSound();
+    if (first && pending && buf) { pending = false; chime(); }
+  }, { passive: true, capture: true }); });
   function chime() {
-    if (muted() || !touched || !actx) return;
-    try {
-      var t0 = actx.currentTime;
-      [[880, 0], [1320, 0.14]].forEach(function (n) {
-        var o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'sine'; o.frequency.value = n[0]; o.connect(g); g.connect(actx.destination);
-        g.gain.setValueAtTime(0.0001, t0 + n[1]); g.gain.exponentialRampToValueAtTime(0.16, t0 + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 0.55);
-        o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.6);
-      });
-    } catch (e) {}
+    if (muted()) return;
+    if (!touched || !actx || !buf) { pending = true; return; }
+    try { var src = actx.createBufferSource(), g = actx.createGain(); g.gain.value = 0.9; src.buffer = buf; src.connect(g); g.connect(actx.destination); src.start(); } catch (e) {}
   }
   var badge = document.createElement('b'); badge.className = 'ia-badge'; badge.textContent = '1'; fab.appendChild(badge);
   function ping(withTip) {
@@ -106,10 +108,10 @@
     if (withTip) { tip.classList.add('on'); setTimeout(function () { tip.classList.remove('on'); }, 8000); }
     chime(); setTimeout(function () { fab.classList.remove('ping'); }, 1200);
   }
-  // first reminder while they are on the page
-  if (!ss('ia-seen')) setTimeout(function () { if (!box.classList.contains('on') && !ss('ia-seen')) { ping(true); ss('ia-pinged', '1'); } }, 12000);
-  // gentle repeat reminder after a minute if they still have not opened it
-  setTimeout(function () { if (!box.classList.contains('on') && !ss('ia-seen') && !document.hidden) ping(true); }, 65000);
+  // reminders on every page: after 8 seconds, then 40 and 90 seconds, until the chat is opened
+  var openedHere = false;
+  fab.addEventListener('click', function () { openedHere = true; });
+  [8000, 40000, 90000].forEach(function (ms, i) { setTimeout(function () { if (!openedHere && !box.classList.contains('on') && !document.hidden) ping(true); }, ms); });
   // when they switch to another tab: blink the tab title and chime once
   var title0 = document.title, blink = null, awayT = null, icon = document.querySelector('link[rel~="icon"]'), icon0 = icon && icon.href, iconB = null;
   function badgeIcon() {
@@ -121,9 +123,9 @@
   function stopBlink() { clearInterval(blink); blink = null; clearTimeout(awayT); document.title = title0; if (icon && icon0) icon.href = icon0; }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      if (box.classList.contains('on') || ss('ia-away')) return;
+      if (box.classList.contains('on') || openedHere || +(ss('ia-away') || 0) >= 3) return;
       awayT = setTimeout(function () {
-        ss('ia-away', '1'); var on = false; badge.classList.add('on');
+        ss('ia-away', String(+(ss('ia-away') || 0) + 1)); var on = false; badge.classList.add('on');
         blink = setInterval(function () { on = !on; document.title = on ? '💬 (1) New message · Invikto' : title0; if (icon && iconB) icon.href = on ? iconB : icon0; }, 1500);
         chime();
       }, 20000);
