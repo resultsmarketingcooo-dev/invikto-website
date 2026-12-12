@@ -60,3 +60,12 @@ footer.ft2 .ft-top{width:44px;height:44px;border-radius:14px;display:grid;place-
 @media(max-width:1000px){.ft-main{grid-template-columns:1fr}.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ft-cta{flex-direction:column;align-items:flex-start}.ft-cta-b,.ft-cta-b .fbtn{width:100%}.ft-cta-b .fbtn{justify-content:center}.ft-bt{flex-direction:column;align-items:flex-start;padding-right:58px}.ft-top{position:absolute;right:0;top:18px}}
 @media (prefers-reduced-motion:reduce){footer.ft2::after,.ft-aur i,.ft-cta::before,.ft-wm span,.ft-kick b,.ft-live i{animation:none}}
+/* "Marketing with" tag above the watermark */
+.ft-mw{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);font-style:normal;margin-bottom:clamp(-6px,-.4vw,0px);position:relative;z-index:1}
+.ft-mw i{height:2px;width:clamp(36px,8vw,120px);border-radius:2px;background:linear-gradient(90deg,transparent,#00BBE4)}
+.ft-mw i:last-child{background:linear-gradient(90deg,#FBB716,transparent)}
+.ft-mw b{font:800 clamp(13px,1.5vw,19px)/1 Sora,sans-serif;letter-spacing:.42em;text-transform:uppercase;background:linear-gradient(90deg,#7fe3f7,#00BBE4 40%,#FBB716 60%,#ffd25e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ftMw 6s ease-in-out infinite alternate;padding-left:.42em}
+.ft-mw u{text-decoration:none;font:italic 700 clamp(13px,1.4vw,18px)/1 Sora,sans-serif;color:#06303d;background:#FBB716;border-radius:999px;padding:6px 12px 7px;box-shadow:0 8px 20px -8px rgba(251,183,22,.8);rotate:-4deg;display:inline-block}
+@keyframes ftMw{to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.ft-mw b{animation:none}}
+.ft-wm{padding-top:10px}
