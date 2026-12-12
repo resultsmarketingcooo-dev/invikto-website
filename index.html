@@ -349,7 +349,7 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
       <div class="gain" id="o-gain"></div>
       <div class="bars"><div>Today<em id="b-now"></em></div><div>With the improvement<em id="b-new"></em></div></div>
       <small>An illustration based on your inputs, not a promise of results. A full audit shows what's realistic for your store.</small>
-      <a class="btn b3" href="#contact" style="width:max-content">Request a full store audit</a>
+      <a class="btn b3" href="/pricing#audit-plans" style="width:max-content">Request a full store audit</a>
     </div>
   </div>
 </section><section class="band" id="check">
@@ -1051,7 +1051,7 @@ const drawQ=()=>{const c=$('qcard');
  const C=2*Math.PI*52;
  c.innerHTML=`<div class="score"><svg class="ring" viewBox="0 0 130 130"><circle class="bg" cx="65" cy="65" r="52"/><circle class="fg" id="ringfg" cx="65" cy="65" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><text x="65" y="76" text-anchor="middle">${sc}</text></svg><div><span class="qcount">Your store score</span><p class="qq" style="margin-top:6px">${verdict}</p></div></div>
  ${fx.length?`<div class="fixes"><span class="qcount">Your top fixes</span>${fx.map((f,k)=>`<div style="animation-delay:${k*.08}s"><b>${f[0][1]}</b><span>${f[0][2]} <em style="font-style:normal;color:var(--link)">· ${f[0][3]}</em></span></div>`).join('')}</div>`:'<p>No obvious gaps. The next step is scaling what already works.</p>'}
- <div class="qbtns"><a class="btn b1" href="#contact" id="qsend" style="flex:1;justify-content:center">Request a full store audit</a><button id="qagain">Retake</button></div>`;
+ <div class="qbtns"><a class="btn b1" href="/pricing#audit-plans" id="qsend" style="flex:1;justify-content:center">Request a full store audit</a><button id="qagain">Retake</button></div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('ringfg').style.strokeDashoffset=C*(1-sc/100)));
  $('qagain').onclick=()=>{qi=0;ans=[];drawQ()};
  $('qsend').onclick=()=>{fx.forEach(f=>preNeed(f[0][4],true));$('f-msg').value=`Store health check score: ${sc}/100. Top fixes: ${fx.map(f=>f[0][1]).join(', ')||'none'}.`}};
