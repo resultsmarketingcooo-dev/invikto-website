@@ -594,12 +594,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .vr{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:16px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:28px;align-items:center}
 .ph{aspect-ratio:9/16;border-radius:20px;background:var(--deep);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;text-decoration:none}
-.ph::before{content:"";position:absolute;inset:auto -30% -20% -30%;height:70%;border-radius:50%;background:var(--cyan);opacity:.9}
-.ph span{position:relative;width:58px;height:58px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transition:transform .2s}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.ph:hover img{transform:scale(1.05)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,48,61,0) 45%,rgba(6,48,61,.85) 100%)}
+.ph span{position:relative;z-index:2;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);width:58px;height:58px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transition:transform .2s}
 .ph:hover span{transform:scale(1.08)}
 .ph span::after{content:"";border-left:17px solid #08222d;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.ph small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;font-weight:600}
-.ph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph small{z-index:2;position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;font-weight:600}
+.ph iframe{z-index:3;position:absolute;inset:0;width:100%;height:100%;border:0}
 .vr blockquote{margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(17px,1.5vw,20px);line-height:1.4}
 .vr cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--mute)}.vr cite b{color:var(--ink);display:block;font-size:15px}
 @media(max-width:1100px){.rev{grid-template-columns:1fr}}
@@ -808,7 +809,7 @@ $('workg').innerHTML=work.map(w=>`<article>${shot(w[3],w[4],w[5])}<div class="me
 // video reviews
 const revs=[['sRYWXXHxmJQ','Ryan','Founder, Electrostatic Innovations','I had a Google misrepresentation violation that I could not figure out for weeks, and they came in and figured it out in a couple of days. They were super fast, they communicated well and got the job done.'],['gWZgO38NMbY','Ashley','Local small business owner','I was doing my own advertising for a while and just really was not able to grow my business. I\'m getting so many calls and messages that I can barely keep up. I\'m actually having to hire another employee.']];
 const embed=!/claude/.test(location.hostname);
-$('vids').innerHTML=revs.map(r=>`<figure class="vr" style="margin:0"><a class="ph" href="https://www.youtube.com/shorts/${r[0]}" target="_blank" rel="noopener" data-id="${r[0]}" aria-label="Watch ${r[1]}'s video review"><span></span><small>Watch video review</small></a><figcaption><blockquote>“${r[3]}”</blockquote><cite><b>${r[1]}</b>${r[2]}</cite></figcaption></figure>`).join('');
+$('vids').innerHTML=revs.map(r=>`<figure class="vr" style="margin:0"><a class="ph" href="https://www.youtube.com/shorts/${r[0]}" target="_blank" rel="noopener" data-id="${r[0]}" aria-label="Watch ${r[1]}'s video review"><img src="https://i.ytimg.com/vi/${r[0]}/oardefault.jpg" alt="Video review from ${r[1]}" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r[0]}/hqdefault.jpg'"><span></span><small>Watch video review</small></a><figcaption><blockquote>“${r[3]}”</blockquote><cite><b>${r[1]}</b>${r[2]}</cite></figcaption></figure>`).join('');
 if(embed)document.querySelectorAll('.ph').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0" title="Client video review" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`},{once:true}));
 // statement
 const stTxt='We don’t just get you online. We build stores that *load* *fast,* *earn* *trust* and *sell,* then bring in the right buyers and turn them into customers who come back.';
