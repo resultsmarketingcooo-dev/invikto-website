@@ -73,7 +73,7 @@
 
 /* Loads the contact settings and the Invikto assistant on every page. */
 (function () {
-  var IAV = 'f3b73adc';
+  var IAV = 'cfe22d30';
   if (/^\/admin/.test(location.pathname)) return;
   function css(h) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
   function js(s, cb) { var e = document.createElement('script'); e.src = s; e.defer = true; e.onload = cb || null; document.head.appendChild(e); }

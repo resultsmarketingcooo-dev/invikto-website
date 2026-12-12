@@ -82,6 +82,60 @@
   tip.onclick = function () { open(true); };
   box.querySelector('header button').onclick = function () { open(false); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) open(false); });
-  var seen = false; try { seen = sessionStorage.getItem('ia-seen'); } catch (e) {}
-  if (!seen) setTimeout(function () { if (!box.classList.contains('on')) { tip.classList.add('on'); setTimeout(function () { tip.classList.remove('on'); }, 7000); } }, 9000);
+  /* ---------- attention: chime, badge, blinking tab title ---------- */
+  var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} };
+  var muted = function () { try { return localStorage.getItem('ia-mute') === '1'; } catch (e) { return false; } };
+  var touched = false, actx = null;
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, function () { touched = true; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }, { passive: true }); });
+  function chime() {
+    if (muted() || !touched || !actx) return;
+    try {
+      var t0 = actx.currentTime;
+      [[880, 0], [1320, 0.14]].forEach(function (n) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = n[0]; o.connect(g); g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001, t0 + n[1]); g.gain.exponentialRampToValueAtTime(0.16, t0 + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 0.55);
+        o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.6);
+      });
+    } catch (e) {}
+  }
+  var badge = document.createElement('b'); badge.className = 'ia-badge'; badge.textContent = '1'; fab.appendChild(badge);
+  function ping(withTip) {
+    if (box.classList.contains('on')) return;
+    fab.classList.add('ping'); badge.classList.add('on');
+    if (withTip) { tip.classList.add('on'); setTimeout(function () { tip.classList.remove('on'); }, 8000); }
+    chime(); setTimeout(function () { fab.classList.remove('ping'); }, 1200);
+  }
+  // first reminder while they are on the page
+  if (!ss('ia-seen')) setTimeout(function () { if (!box.classList.contains('on') && !ss('ia-seen')) { ping(true); ss('ia-pinged', '1'); } }, 12000);
+  // gentle repeat reminder after a minute if they still have not opened it
+  setTimeout(function () { if (!box.classList.contains('on') && !ss('ia-seen') && !document.hidden) ping(true); }, 65000);
+  // when they switch to another tab: blink the tab title and chime once
+  var title0 = document.title, blink = null, awayT = null, icon = document.querySelector('link[rel~="icon"]'), icon0 = icon && icon.href, iconB = null;
+  function badgeIcon() {
+    if (iconB || !icon0) return iconB;
+    try { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'); var im = new Image(); im.onload = function () { x.drawImage(im, 0, 0, 64, 64); x.fillStyle = '#e53935'; x.beginPath(); x.arc(48, 16, 15, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 22px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('1', 48, 17); iconB = c.toDataURL('image/png'); }; im.src = icon0; } catch (e) {}
+    return iconB;
+  }
+  badgeIcon();
+  function stopBlink() { clearInterval(blink); blink = null; clearTimeout(awayT); document.title = title0; if (icon && icon0) icon.href = icon0; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (box.classList.contains('on') || ss('ia-away')) return;
+      awayT = setTimeout(function () {
+        ss('ia-away', '1'); var on = false; badge.classList.add('on');
+        blink = setInterval(function () { on = !on; document.title = on ? '💬 (1) New message · Invikto' : title0; if (icon && iconB) icon.href = on ? iconB : icon0; }, 1500);
+        chime();
+      }, 20000);
+    } else stopBlink();
+  });
+  // mute switch in the chat header
+  var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'ia-mute';
+  var bellOn = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+  var bellOff = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 21a2 2 0 0 1-3.4 0M18.6 13A17 17 0 0 1 18 8M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.3-5M2 2l20 20"/></svg>';
+  function setMb() { mb.innerHTML = muted() ? bellOff : bellOn; mb.setAttribute('aria-label', muted() ? 'Turn reminder sound on' : 'Turn reminder sound off'); mb.title = mb.getAttribute('aria-label'); }
+  mb.onclick = function () { try { localStorage.setItem('ia-mute', muted() ? '0' : '1'); } catch (e) {} setMb(); };
+  setMb(); box.querySelector('header').insertBefore(mb, box.querySelector('header button'));
+  fab.addEventListener('click', function () { badge.classList.remove('on'); stopBlink(); });
+  tip.addEventListener('click', function () { badge.classList.remove('on'); });
 })();
