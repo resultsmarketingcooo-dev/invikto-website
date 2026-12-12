@@ -78,6 +78,8 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 .hero .tx>:not(h1){animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero .tx>:nth-child(2){animation-delay:.08s}.hero .tx>:nth-child(3){animation-delay:.16s}.hero .tx>:nth-child(4){animation-delay:.24s}.hero .tx>:nth-child(5){animation-delay:.3s}.hero .tx>:nth-child(6){animation-delay:.36s}
 .art svg{transition:transform .25s ease-out;will-change:transform}.art .scene{animation:up 1s .2s cubic-bezier(.2,.7,.2,1) both}
 .draw{stroke-dasharray:320;stroke-dashoffset:320;animation:dr 2.2s .8s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.art .area{opacity:0;animation:fadein 1s 2.4s ease forwards}.art .pts,.art .endpt{opacity:0;animation:fadein .4s 2.8s ease forwards}@keyframes fadein{to{opacity:1}}
+.art .pulse{transform-box:fill-box;transform-origin:center;animation:fadein .4s 2.8s forwards,ring2 2s 3.2s ease-out infinite}@keyframes ring2{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .toasts{position:absolute;left:max(4vw,16px);top:28px;display:grid;gap:8px;z-index:2;width:min(250px,70%)}
 .toast{display:flex;gap:10px;align-items:center;background:#fff;color:#08222d;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 14px 30px -14px rgba(0,40,60,.55);animation:tin .5s cubic-bezier(.2,.8,.2,1.2) both}
 .toast i{width:30px;height:30px;border-radius:50%;background:var(--amber);flex:none;display:grid;place-items:center;font-style:normal;font-weight:700}
@@ -142,11 +144,17 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
       </g>
       <!-- sales card -->
       <g class="fl2">
-        <rect x="16" y="352" width="230" height="150" rx="18" fill="#ffffff"/>
-        <text x="36" y="384" font-family="Inter,sans-serif" font-size="12" fill="#4a6470">Orders this month</text>
-        <text x="36" y="414" font-family="Sora,sans-serif" font-weight="800" font-size="26" fill="#08222d">Rising</text>
-        <path class="draw" d="M36 478 C70 470 84 458 110 460 S150 440 172 432 S206 408 226 396" fill="none" stroke="#00BBE4" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="226" cy="396" r="8" fill="url(#g2)"/>
+        <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00BBE4" stop-opacity=".35"/><stop offset="1" stop-color="#00BBE4" stop-opacity="0"/></linearGradient></defs>
+        <rect x="10" y="340" width="250" height="176" rx="18" fill="#ffffff"/>
+        <text x="30" y="368" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#4a6470">Purchases · one Meta campaign</text>
+        <text x="30" y="402" font-family="Sora,sans-serif" font-weight="800" font-size="30" fill="#08222d" id="salesN">4,650</text>
+        <rect x="150" y="382" width="92" height="22" rx="11" fill="#d6f5e3"/><path d="M160 397 l5 -6 l5 6" stroke="#11734a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="174" y="397" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#11734a">Real result</text>
+        <g stroke="#e2f1f5" stroke-width="1"><line x1="30" y1="430" x2="240" y2="430"/><line x1="30" y1="458" x2="240" y2="458"/><line x1="30" y1="486" x2="240" y2="486"/></g>
+        <path class="area" d="M30 488 C62 484 76 474 100 474 S140 458 162 450 S200 426 228 414 L228 494 L30 494 Z" fill="url(#g4)"/>
+        <path class="draw" d="M30 488 C62 484 76 474 100 474 S140 458 162 450 S200 426 228 414" fill="none" stroke="#00BBE4" stroke-width="4.5" stroke-linecap="round"/>
+        <g class="pts" fill="#fff" stroke="#00BBE4" stroke-width="2.5"><circle cx="100" cy="474" r="3.5"/><circle cx="162" cy="450" r="3.5"/></g>
+        <circle class="endpt" cx="228" cy="414" r="7" fill="url(#g2)"/><circle class="endpt pulse" cx="228" cy="414" r="7" fill="none" stroke="#FBB716" stroke-width="2"/>
+        <text x="30" y="508" font-family="Inter,sans-serif" font-size="10" fill="#4a6470">From Meta Ads Manager · €20.92 per purchase</text>
       </g>
       <!-- logo dots echo -->
       <circle cx="600" cy="500" r="14" fill="url(#g2)"/><circle cx="36" cy="60" r="10" fill="url(#g2)"/>
@@ -916,6 +924,8 @@ const tl=[['New order','Beanie · $22','✓'],['Added to cart','Everyday pack ·
 let ti=0;const toast=()=>{const box=$('toasts');const t=tl[ti++%tl.length];const d=document.createElement('div');d.className='toast';d.innerHTML=`<i>${t[2]}</i><span><b>${t[0]}</b><small>${t[1]}</small></span>`;box.prepend(d);
  const all=box.querySelectorAll('.toast:not(.out)');if(all.length>2){const o=all[all.length-1];o.classList.add('out');setTimeout(()=>o.remove(),400)}};
 if(!rm){setTimeout(toast,1200);setInterval(toast,2600)}else toast();
+// hero sales count-up
+{const n=document.getElementById('salesN');if(n&&!rm){const end=4650,t0=performance.now()+800;n.textContent='0';const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/2000)),e=1-Math.pow(1-p,3);n.textContent=Math.round(end*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
 // hero tilt
 const art=$('art'),asv=$('artsvg');
 if(!rm&&matchMedia('(pointer:fine)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;asv.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translate3d(${x*10}px,${y*10}px,0)`});art.addEventListener('pointerleave',()=>asv.style.transform='')}
