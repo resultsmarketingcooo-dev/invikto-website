@@ -9,7 +9,7 @@
 - [Growth & optimization](https://marketing-with-invikto.vercel.app/services/growth): CRO, SEO, email marketing and automation, sales funnels
 
 ## Free tools
-- [Free mini audit](https://marketing-with-invikto.vercel.app/audit)
+- [Free mini store audit](https://marketing-with-invikto.vercel.app/audit)
 - [ROAS & break-even calculator](https://marketing-with-invikto.vercel.app/tools/roas-calculator)
 - [Ad budget planner](https://marketing-with-invikto.vercel.app/tools/ad-budget-planner)
 - [12-point conversion checklist](https://marketing-with-invikto.vercel.app/free-checklist)
